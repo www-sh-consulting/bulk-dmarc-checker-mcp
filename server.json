@@ -5,6 +5,11 @@
   "description": "Check DMARC and SPF for up to 25 domains at once: status, policy, issues, SPF lookups.",
   "version": "1.0.1",
   "websiteUrl": "https://www.sh.consulting/tools/bulk-dmarc",
+  "repository": {
+    "url": "https://github.com/www-sh-consulting/bulk-dmarc-checker-mcp",
+    "source": "github",
+    "id": "1479123706"
+  },
   "icons": [
     {
       "src": "https://www.sh.consulting/mcp/icon.png",
