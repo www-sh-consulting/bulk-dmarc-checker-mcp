@@ -1,0 +1,23 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "consulting.sh/bulk-dmarc",
+  "title": "SH Consulting Bulk DMARC Checker",
+  "description": "Check DMARC and SPF for up to 25 domains at once: status, policy, issues, SPF lookups.",
+  "version": "1.0.1",
+  "websiteUrl": "https://www.sh.consulting/tools/bulk-dmarc",
+  "icons": [
+    {
+      "src": "https://www.sh.consulting/mcp/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://www.sh.consulting/mcp"
+    }
+  ]
+}
