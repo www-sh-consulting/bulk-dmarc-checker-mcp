@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "consulting.sh/bulk-dmarc",
   "title": "SH Consulting Bulk DMARC Checker",
-  "description": "Check DMARC and SPF for up to 25 domains at once: status, policy, issues, SPF lookups.",
-  "version": "1.0.1",
+  "description": "Check DMARC and SPF for up to 25 domains: status, issues, suggested records, results link.",
+  "version": "1.1.0",
   "websiteUrl": "https://www.sh.consulting/tools/bulk-dmarc",
   "repository": {
     "url": "https://github.com/www-sh-consulting/bulk-dmarc-checker-mcp",
