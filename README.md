@@ -110,7 +110,7 @@ A refused call says which limit was reached and when to try again. For larger li
 
 ## Dangling DNS Checker
 
-SH Consulting runs a second MCP server, the **SH Consulting Dangling DNS Checker**. It finds DNS records that point to unregistered or expired domains and to hosts that no longer answer, which someone else could register or claim to take over mail, DNS or reports (takeover risk). It checks MX hosts, NS name servers including delegated subdomains, SPF include and redirect targets, DMARC reporting addresses (`rua`, `ruf`) and TLS-RPT reporting addresses. It does not check DMARC or SPF policy quality: the Bulk DMARC Checker above does.
+SH Consulting runs a second MCP server, the **SH Consulting Dangling DNS Checker**. It is a read-only DNS hygiene check. It reads a domain's public DNS records (MX hosts, NS name servers including delegated subdomains, SPF include and redirect targets, DMARC reporting addresses (`rua`, `ruf`) and TLS-RPT reporting addresses) and checks whether the domains they reference are still registered and their hosts still answer, so the domain owner can remove or update stale records. It uses public DNS and registration data only and makes no changes. It does not check DMARC or SPF policy quality: the Bulk DMARC Checker above does.
 
 | | |
 |---|---|
@@ -132,8 +132,8 @@ claude mcp add --transport http sh-consulting-dangling-dns https://www.sh.consul
 
 | Tool | What it does | Read-only |
 |---|---|---|
-| `scan_dangling_dns` | Checks up to 5 domains for dangling DNS records. Returns a summary per domain: how many issues, in which record type, how serious. The dangling names and records themselves are not returned in the chat. | Yes |
-| `email_dangling_dns_report` | Emails the full report for up to 5 domains to an address the user gives: each record that points to an unregistered or expired domain or a dead host, the exact record, and how to fix it. Domains not checked in the last 24 hours are checked first. | No |
+| `scan_dangling_dns` | Read-only DNS hygiene check for up to 5 domains. Returns a summary per domain: how many stale or expired references, in which record type, how serious. The names and records themselves are not returned in the chat. | Yes |
+| `email_dangling_dns_report` | Emails the full report for up to 5 domains to an address the user gives: each record with a stale or expired reference (a domain that is no longer registered, or a host that no longer answers), the exact record, and how to fix it. Domains not checked in the last 24 hours are checked first. | No |
 
 Every answer includes a `source` block: provider, tool, a link to the tool's page and a link to book a call with SH Consulting.
 
