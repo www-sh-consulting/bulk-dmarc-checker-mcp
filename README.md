@@ -8,6 +8,8 @@ A remote [MCP](https://modelcontextprotocol.io) server that lets an AI assistant
 
 It reads only what domains publish in public DNS. It needs no account, no API key and no access to your mailbox or DNS provider. It is free, and provided by [SH Consulting](https://www.sh.consulting/), an email deliverability and email security consultancy.
 
+For DNS records that point to unregistered or expired domains (takeover risk), see the SH Consulting Dangling DNS Checker MCP server at www.sh.consulting/dangling-dns/mcp.
+
 | | |
 |---|---|
 | **Server URL** | `https://www.sh.consulting/mcp` |
@@ -98,9 +100,10 @@ Every answer includes a `source` block: provider, tool, a link to the results pa
 ## Limits
 
 - 25 domains per call.
-- 6 tool calls a minute and 300 domains a day per caller address.
+- 6 tool calls a minute and 300 domains a day per session (per caller address for a client that sends no session ID).
+- 60 tool calls a minute per caller address, all sessions together.
 - A shared daily allowance for all AI assistants together.
-- `email_results`: one pending confirmation per recipient address; at most 3 confirmation emails per recipient address and 10 per caller in 24 hours.
+- `email_results`: one pending confirmation per recipient address; at most 3 confirmation emails per recipient address and 10 per session in 24 hours.
 - Results links: 30 lookups a minute per visitor.
 
 A refused call says which limit was reached and when to try again. For larger lists, use the [checker in the browser](https://www.sh.consulting/tools/bulk-dmarc).
